@@ -1,0 +1,35 @@
+# BigQuery credentials - NEVER commit these
+meatloaf.json
+*.json
+!requirements.txt
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Streamlit
+.streamlit/
+
+# Secrets and credentials
+*_SECRETS*.txt
+*_SECRETS*.md
+CREDENTIALS*.md
+

@@ -1,0 +1,679 @@
+# BigQuery Datasets and Tables
+
+**Project:** `YOUR_PROJECT_ID`
+
+**Note:** This project works exclusively with three datasets: `cbb_2025`, `espn`, and `markets`.
+
+---
+
+## Dataset: `cbb_2025`
+
+**Location:** US
+
+**Tables (18):**
+
+- **`backtest`**
+  - Rows: 7,636
+  - Size: 0.84 MB
+  - Columns (16):
+    - `game_id` (INTEGER (nullable))
+    - `z_first` (FLOAT (nullable))
+    - `z_middle` (FLOAT (nullable))
+    - `z_final` (FLOAT (nullable))
+    - `z_full` (FLOAT (nullable))
+    - `efg` (FLOAT (nullable))
+    - `n_first` (FLOAT (nullable))
+    - `n_middle` (FLOAT (nullable))
+    - `n_final` (FLOAT (nullable))
+    - `n_full` (FLOAT (nullable))
+    - `opening_total` (FLOAT (nullable))
+    - `closing_total` (FLOAT (nullable))
+    - `total_score` (INTEGER (nullable))
+    - `pace_signal` (STRING (nullable))
+    - `efg_signal` (STRING (nullable))
+    - `result` (STRING (nullable))
+- **`boards`**
+  - Rows: 1,336
+  - Size: 0.04 MB
+  - Columns (4):
+    - `date_pst` (DATE (nullable))
+    - `start_time_pst` (TIME (nullable))
+    - `main_count` (INTEGER (nullable))
+    - `extra_count` (INTEGER (nullable))
+- **`first_half_stats`**
+  - Rows: 35,352
+  - Size: 6.89 MB
+  - Columns (25):
+    - `game_id` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `team_name` (STRING (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `PTS` (INTEGER (nullable))
+    - `OREB` (INTEGER (nullable))
+    - `DREB` (INTEGER (nullable))
+    - `REB` (INTEGER (nullable))
+    - `AST` (INTEGER (nullable))
+    - `BLK` (INTEGER (nullable))
+    - `STL` (INTEGER (nullable))
+    - `TOV` (INTEGER (nullable))
+    - `FGM` (INTEGER (nullable))
+    - `FGA` (INTEGER (nullable))
+    - `FGP` (FLOAT (nullable))
+    - `FG3M` (INTEGER (nullable))
+    - `FG3A` (INTEGER (nullable))
+    - `FG3P` (FLOAT (nullable))
+    - `FTM` (INTEGER (nullable))
+    - `FTA` (INTEGER (nullable))
+    - `FTP` (FLOAT (nullable))
+    - `PF` (INTEGER (nullable))
+    - `OREB_RATIO` (FLOAT (nullable))
+    - `AST_TOV` (FLOAT (nullable))
+    - `PACE` (FLOAT (nullable))
+- **`lines`**
+  - Rows: 22,377
+  - Size: 1.96 MB
+  - Columns (10):
+    - `gameId` (INTEGER (nullable))
+    - `gameDate` (TIMESTAMP (nullable))
+    - `awayTeam` (STRING (nullable))
+    - `homeTeam` (STRING (nullable))
+    - `awayTeamId` (INTEGER (nullable))
+    - `homeTeamId` (INTEGER (nullable))
+    - `provider` (STRING (nullable))
+    - `spread` (FLOAT (nullable))
+    - `total` (FLOAT (nullable))
+    - `season` (INTEGER (nullable))
+- **`model_input_half_spread`**
+  - Rows: 6,713
+  - Size: 0.42 MB
+  - Columns (7):
+    - `game_id` (INTEGER (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `pregame_spread` (FLOAT (nullable))
+    - `halftime_margin` (FLOAT (nullable))
+    - `opening_spread_2h` (FLOAT (nullable))
+    - `closing_spread_2h` (FLOAT (nullable))
+- **`pbp`**
+  - Rows: 6,074,913
+  - Size: 2039.92 MB
+  - Columns (43):
+    - `game_play_number` (INTEGER (nullable))
+    - `id` (STRING (nullable))
+    - `sequence_number` (INTEGER (nullable))
+    - `type_id` (INTEGER (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `period_display_value` (STRING (nullable))
+    - `clock_display_value` (STRING (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `athlete_id_1` (INTEGER (nullable))
+    - `wallclock` (TIMESTAMP (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `game_id` (STRING (nullable))
+    - `season` (INTEGER (nullable))
+    - `season_type` (INTEGER (nullable))
+    - `home_team_id` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `home_team_abbrev` (STRING (nullable))
+    - `away_team_id` (STRING (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `away_team_abbrev` (STRING (nullable))
+    - `half` (INTEGER (nullable))
+    - `time` (STRING (nullable))
+    - `clock_minutes` (INTEGER (nullable))
+    - `clock_seconds` (INTEGER (nullable))
+    - `home_timeout_called` (BOOLEAN (nullable))
+    - `away_timeout_called` (BOOLEAN (nullable))
+    - `lead_period` (INTEGER (nullable))
+    - `lead_half` (INTEGER (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `start_game_seconds_remaining` (INTEGER (nullable))
+    - `end_period_seconds_remaining` (INTEGER (nullable))
+    - `end_game_seconds_remaining` (INTEGER (nullable))
+    - `lag_period` (INTEGER (nullable))
+    - `lag_half` (INTEGER (nullable))
+    - `athlete_id_2` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+- **`pbp_action_context`**
+  - Rows: 3,645,827
+  - Size: 694.09 MB
+  - Columns (26):
+    - `sequence_number` (INTEGER (nullable))
+    - `game_id` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `team_name` (STRING (nullable))
+    - `type_text` (STRING (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `points` (INTEGER (nullable))
+    - `first_ft` (BOOLEAN (nullable))
+    - `final_ft` (BOOLEAN (nullable))
+    - `ft_group_id` (INTEGER (nullable))
+    - `has_ball_pre_play` (STRING (nullable))
+    - `has_ball_post_play` (STRING (nullable))
+    - `possession_id` (INTEGER (nullable))
+    - `poss_start_time` (INTEGER (nullable))
+    - `poss_end_time` (INTEGER (nullable))
+    - `shot_count_in_poss` (INTEGER (nullable))
+    - `action_time` (INTEGER (nullable))
+- **`pbp_clean`**
+  - Rows: 2,660,166
+  - Size: 669.56 MB
+  - Columns (31):
+    - `sequence_number` (INTEGER (nullable))
+    - `game_id` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `team_name` (STRING (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `points` (INTEGER (nullable))
+    - `first_ft` (BOOLEAN (nullable))
+    - `final_ft` (BOOLEAN (nullable))
+    - `ft_group_id` (INTEGER (nullable))
+    - `has_ball_pre_play` (STRING (nullable))
+    - `has_ball_post_play` (STRING (nullable))
+    - `possession_id` (INTEGER (nullable))
+    - `poss_start_time` (INTEGER (nullable))
+    - `poss_end_time` (INTEGER (nullable))
+    - `shot_count_in_poss` (INTEGER (nullable))
+    - `action_time` (INTEGER (nullable))
+    - `total` (FLOAT (nullable))
+    - `away_spread` (FLOAT (nullable))
+    - `home_spread` (FLOAT (nullable))
+- **`pbp_flag_ft`**
+  - Rows: 3,645,827
+  - Size: 478.90 MB
+  - Columns (19):
+    - `sequence_number` (INTEGER (nullable))
+    - `game_id` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `team_name` (STRING (nullable))
+    - `type_text` (STRING (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `points` (INTEGER (nullable))
+    - `first_ft` (BOOLEAN (nullable))
+    - `final_ft` (BOOLEAN (nullable))
+    - `ft_group_id` (INTEGER (nullable))
+- **`pbp_raw`**
+  - Rows: 4,780,541
+  - Size: 1526.59 MB
+  - Columns (42):
+    - `game_play_number` (INTEGER (nullable))
+    - `sequence_number` (INTEGER (nullable))
+    - `type_id` (INTEGER (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `period_display_value` (STRING (nullable))
+    - `clock_display_value` (STRING (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `athlete_id_1` (INTEGER (nullable))
+    - `wallclock` (TIMESTAMP (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `game_id` (INTEGER (nullable))
+    - `season` (INTEGER (nullable))
+    - `season_type` (INTEGER (nullable))
+    - `home_team_id` (INTEGER (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `home_team_abbrev` (STRING (nullable))
+    - `away_team_id` (INTEGER (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `away_team_abbrev` (STRING (nullable))
+    - `half` (INTEGER (nullable))
+    - `time` (STRING (nullable))
+    - `clock_minutes` (INTEGER (nullable))
+    - `clock_seconds` (INTEGER (nullable))
+    - `home_timeout_called` (BOOLEAN (nullable))
+    - `away_timeout_called` (BOOLEAN (nullable))
+    - `lead_period` (INTEGER (nullable))
+    - `lead_half` (INTEGER (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `start_game_seconds_remaining` (INTEGER (nullable))
+    - `end_period_seconds_remaining` (INTEGER (nullable))
+    - `end_game_seconds_remaining` (INTEGER (nullable))
+    - `lag_period` (INTEGER (nullable))
+    - `lag_half` (INTEGER (nullable))
+    - `athlete_id_2` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+- **`pbp_test`**
+  - Rows: 4,117,538
+  - Size: 1624.06 MB
+  - Columns (56):
+    - `game_play_number` (INTEGER (nullable))
+    - `id` (INTEGER (nullable))
+    - `sequence_number` (INTEGER (nullable))
+    - `type_id` (INTEGER (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `period_display_value` (STRING (nullable))
+    - `clock_display_value` (STRING (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `athlete_id_1` (INTEGER (nullable))
+    - `wallclock` (TIMESTAMP (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `game_id` (INTEGER (nullable))
+    - `season` (INTEGER (nullable))
+    - `season_type` (INTEGER (nullable))
+    - `home_team_id` (INTEGER (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `home_team_mascot` (STRING (nullable))
+    - `home_team_abbrev` (STRING (nullable))
+    - `home_team_name_alt` (STRING (nullable))
+    - `away_team_id` (INTEGER (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `away_team_mascot` (STRING (nullable))
+    - `away_team_abbrev` (STRING (nullable))
+    - `away_team_name_alt` (STRING (nullable))
+    - `game_spread` (FLOAT (nullable))
+    - `home_favorite` (BOOLEAN (nullable))
+    - `game_spread_available` (BOOLEAN (nullable))
+    - `home_team_spread` (FLOAT (nullable))
+    - `half` (INTEGER (nullable))
+    - `time` (STRING (nullable))
+    - `clock_minutes` (INTEGER (nullable))
+    - `clock_seconds` (INTEGER (nullable))
+    - `home_timeout_called` (BOOLEAN (nullable))
+    - `away_timeout_called` (BOOLEAN (nullable))
+    - `lead_period` (INTEGER (nullable))
+    - `lead_half` (INTEGER (nullable))
+    - `start_period_seconds_remaining` (INTEGER (nullable))
+    - `start_game_seconds_remaining` (INTEGER (nullable))
+    - `end_period_seconds_remaining` (INTEGER (nullable))
+    - `end_game_seconds_remaining` (INTEGER (nullable))
+    - `lag_period` (INTEGER (nullable))
+    - `lag_half` (INTEGER (nullable))
+    - `athlete_id_2` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+    - `media_id` (STRING (nullable))
+    - `coordinate_x_raw` (INTEGER (nullable))
+    - `coordinate_y_raw` (INTEGER (nullable))
+    - `coordinate_x` (FLOAT (nullable))
+    - `coordinate_y` (INTEGER (nullable))
+- **`pbp_test_gameids`**
+  - Rows: 12,066
+  - Size: 0.09 MB
+  - Columns (1):
+    - `game_id` (INTEGER (nullable))
+- **`possessions_clean`**
+  - Rows: 1,208,962
+  - Size: 137.99 MB
+  - Columns (17):
+    - `game_id` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `game_date_time` (TIMESTAMP (nullable))
+    - `total` (FLOAT (nullable))
+    - `spread` (FLOAT (nullable))
+    - `possession_id` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `team` (STRING (nullable))
+    - `team_score` (INTEGER (nullable))
+    - `oppo_score` (INTEGER (nullable))
+    - `score_diff` (INTEGER (nullable))
+    - `poss_start_time` (INTEGER (nullable))
+    - `poss_end_time` (INTEGER (nullable))
+    - `possession_length` (INTEGER (nullable))
+    - `shooting_poss` (BOOLEAN (nullable))
+    - `scoring_poss` (BOOLEAN (nullable))
+    - `def_fouling_poss` (BOOLEAN (nullable))
+- **`results_2h`**
+  - Rows: 14,159
+  - Size: 1.75 MB
+  - Columns (15):
+    - `game_id` (INTEGER (nullable))
+    - `roto` (INTEGER (nullable))
+    - `game_date` (DATE (nullable))
+    - `away_team` (STRING (nullable))
+    - `home_team` (STRING (nullable))
+    - `opening_spread` (FLOAT (nullable))
+    - `closing_spread` (FLOAT (nullable))
+    - `spread_mvmt` (FLOAT (nullable))
+    - `opening_total` (FLOAT (nullable))
+    - `closing_total` (FLOAT (nullable))
+    - `total_mvmt` (FLOAT (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `margin` (INTEGER (nullable))
+    - `total_score` (INTEGER (nullable))
+- **`team_half_stats`**
+  - Rows: 72,393
+  - Size: 10.17 MB
+  - Columns (19):
+    - `game_id` (INTEGER (nullable))
+    - `team_id` (INTEGER (nullable))
+    - `team_name` (STRING (nullable))
+    - `half` (INTEGER (nullable))
+    - `halftime_diff` (INTEGER (nullable))
+    - `points` (INTEGER (nullable))
+    - `fga` (INTEGER (nullable))
+    - `fgm` (INTEGER (nullable))
+    - `threepa` (INTEGER (nullable))
+    - `threepm` (INTEGER (nullable))
+    - `fta` (INTEGER (nullable))
+    - `ftm` (INTEGER (nullable))
+    - `oreb` (INTEGER (nullable))
+    - `dreb` (INTEGER (nullable))
+    - `turnovers` (INTEGER (nullable))
+    - `fouls` (INTEGER (nullable))
+    - `assists` (INTEGER (nullable))
+    - `blocks` (INTEGER (nullable))
+    - `steals` (INTEGER (nullable))
+- **`team_pace_deviations`**
+  - Rows: 349
+  - Size: 0.03 MB
+  - Columns (9):
+    - `team_name` (STRING (nullable))
+    - `mean_residual_leading` (FLOAT (nullable))
+    - `mean_residual_trailing` (FLOAT (nullable))
+    - `resid_std_leading` (FLOAT (nullable))
+    - `resid_std_trailing` (FLOAT (nullable))
+    - `n_games` (FLOAT (nullable))
+    - `n_obs` (FLOAT (nullable))
+    - `repeatability_leading` (FLOAT (nullable))
+    - `repeatability_trailing` (FLOAT (nullable))
+- **`xref_games`**
+  - Rows: 1,257
+  - Size: 0.13 MB
+  - Columns (10):
+    - `game_id` (STRING (nullable))
+    - `event_id` (INTEGER (nullable))
+    - `away_rotation_number` (INTEGER (nullable))
+    - `home_rotation_number` (INTEGER (nullable))
+    - `game_date` (STRING (nullable))
+    - `game_date_time` (STRING (nullable))
+    - `away_team` (STRING (nullable))
+    - `home_team` (STRING (nullable))
+    - `away_team_id` (STRING (nullable))
+    - `home_team_id` (STRING (nullable))
+- **`xref_names`**
+  - Rows: 457
+  - Size: 0.02 MB
+  - Columns (3):
+    - `team_id` (INTEGER (nullable))
+    - `espn` (STRING (nullable))
+    - `unabated` (STRING (nullable))
+
+---
+
+## Dataset: `espn`
+
+**Location:** US
+
+**Tables (5):**
+
+- **`boxscore`**
+  - Rows: 619,426
+  - Size: 128.91 MB
+  - Columns (27):
+    - `game_id` (STRING (nullable))
+    - `team_id` (STRING (nullable))
+    - `team_name` (STRING (nullable))
+    - `location` (STRING (nullable))
+    - `MIN` (STRING (nullable))
+    - `PTS` (INTEGER (nullable))
+    - `OREB` (INTEGER (nullable))
+    - `DREB` (INTEGER (nullable))
+    - `REB` (INTEGER (nullable))
+    - `AST` (INTEGER (nullable))
+    - `STL` (INTEGER (nullable))
+    - `BLK` (INTEGER (nullable))
+    - `TO` (INTEGER (nullable))
+    - `FG` (STRING (nullable))
+    - `FGM` (INTEGER (nullable))
+    - `FGA` (INTEGER (nullable))
+    - `FGP` (FLOAT (nullable))
+    - `FG3` (STRING (nullable))
+    - `FG3M` (INTEGER (nullable))
+    - `FG3A` (INTEGER (nullable))
+    - `FG3P` (FLOAT (nullable))
+    - `FT` (STRING (nullable))
+    - `FTM` (INTEGER (nullable))
+    - `FTA` (INTEGER (nullable))
+    - `FTP` (FLOAT (nullable))
+    - `PF` (INTEGER (nullable))
+    - `collected_on` (STRING (nullable))
+- **`pbp`**
+  - Rows: 12,693,379
+  - Size: 3053.75 MB
+  - Columns (24):
+    - `game_id` (STRING (nullable))
+    - `sequence_number` (INTEGER (nullable))
+    - `type_id` (STRING (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `clock_value` (INTEGER (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `valid` (BOOLEAN (nullable))
+    - `priority` (BOOLEAN (nullable))
+    - `modified` (STRING (nullable))
+    - `team_id` (STRING (nullable))
+    - `team_name` (STRING (nullable))
+    - `team_abbrev` (STRING (nullable))
+    - `away_team_id` (STRING (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `home_team_id` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `collected_on` (STRING (nullable))
+    - `wallclock` (STRING (nullable))
+- **`pbp_arc`**
+  - Rows: 178,560,823
+  - Size: 42860.53 MB
+  - Columns (24):
+    - `game_id` (STRING (nullable))
+    - `sequence_number` (INTEGER (nullable))
+    - `type_id` (STRING (nullable))
+    - `type_text` (STRING (nullable))
+    - `text` (STRING (nullable))
+    - `away_score` (INTEGER (nullable))
+    - `home_score` (INTEGER (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `clock_value` (INTEGER (nullable))
+    - `scoring_play` (BOOLEAN (nullable))
+    - `shooting_play` (BOOLEAN (nullable))
+    - `score_value` (INTEGER (nullable))
+    - `valid` (BOOLEAN (nullable))
+    - `priority` (BOOLEAN (nullable))
+    - `modified` (STRING (nullable))
+    - `team_id` (STRING (nullable))
+    - `team_name` (STRING (nullable))
+    - `team_abbrev` (STRING (nullable))
+    - `away_team_id` (STRING (nullable))
+    - `away_team_name` (STRING (nullable))
+    - `home_team_id` (STRING (nullable))
+    - `home_team_name` (STRING (nullable))
+    - `collected_on` (STRING (nullable))
+    - `wallclock` (STRING (nullable))
+- **`schedule`**
+  - Rows: 1,513
+  - Size: 0.13 MB
+  - Columns (7):
+    - `game_id` (STRING (nullable))
+    - `game_date` (STRING (nullable))
+    - `game_date_time` (STRING (nullable))
+    - `away_team_id` (STRING (nullable))
+    - `home_team_id` (STRING (nullable))
+    - `away_team` (STRING (nullable))
+    - `home_team` (STRING (nullable))
+- **`tfs`**
+  - Rows: 299,778
+  - Size: 31.49 MB
+  - Columns (9):
+    - `game_id` (STRING (nullable))
+    - `away_team` (STRING (nullable))
+    - `home_team` (STRING (nullable))
+    - `away_tfs` (FLOAT (nullable))
+    - `home_tfs` (FLOAT (nullable))
+    - `tfs` (FLOAT (nullable))
+    - `collected_on` (STRING (nullable))
+    - `period_number` (INTEGER (nullable))
+    - `clock_value` (INTEGER (nullable))
+
+---
+
+## Dataset: `markets`
+
+**Location:** US
+
+**Tables (4):**
+
+- **`first_half`**
+  - Rows: 579,043
+  - Size: 117.02 MB
+  - Columns (23):
+    - `eventId` (INTEGER (nullable))
+    - `eventStart` (TIMESTAMP (nullable))
+    - `away_rotationNumber` (INTEGER (nullable))
+    - `home_rotationNumber` (INTEGER (nullable))
+    - `awayTeamName` (STRING (nullable))
+    - `homeTeamName` (STRING (nullable))
+    - `marketSourceId` (INTEGER (nullable))
+    - `book` (STRING (nullable))
+    - `betType` (INTEGER (nullable))
+    - `side` (STRING (nullable))
+    - `market` (STRING (nullable))
+    - `bet` (STRING (nullable))
+    - `points` (FLOAT (nullable))
+    - `price` (INTEGER (nullable))
+    - `decimal` (FLOAT (nullable))
+    - `modifiedOn` (TIMESTAMP (nullable))
+    - `sequenceNumber` (INTEGER (nullable))
+    - `statusId` (INTEGER (nullable))
+    - `leagueId` (INTEGER (nullable))
+    - `periodTypeId` (INTEGER (nullable))
+    - `periodTypeName` (STRING (nullable))
+    - `createdOn` (STRING (nullable))
+    - `sourcePrice` (FLOAT (nullable))
+- **`live`**
+  - Rows: 761,688
+  - Size: 153.33 MB
+  - Columns (23):
+    - `eventId` (INTEGER (nullable))
+    - `eventStart` (TIMESTAMP (nullable))
+    - `away_rotationNumber` (INTEGER (nullable))
+    - `home_rotationNumber` (INTEGER (nullable))
+    - `awayTeamName` (STRING (nullable))
+    - `homeTeamName` (STRING (nullable))
+    - `marketSourceId` (INTEGER (nullable))
+    - `book` (STRING (nullable))
+    - `betType` (INTEGER (nullable))
+    - `side` (STRING (nullable))
+    - `market` (STRING (nullable))
+    - `bet` (STRING (nullable))
+    - `points` (FLOAT (nullable))
+    - `price` (INTEGER (nullable))
+    - `decimal` (FLOAT (nullable))
+    - `modifiedOn` (TIMESTAMP (nullable))
+    - `sequenceNumber` (INTEGER (nullable))
+    - `statusId` (INTEGER (nullable))
+    - `leagueId` (INTEGER (nullable))
+    - `periodTypeId` (INTEGER (nullable))
+    - `periodTypeName` (STRING (nullable))
+    - `createdOn` (STRING (nullable))
+    - `sourcePrice` (FLOAT (nullable))
+- **`pregame`**
+  - Rows: 1,616,959
+  - Size: 331.27 MB
+  - Columns (23):
+    - `eventId` (INTEGER (nullable))
+    - `eventStart` (TIMESTAMP (nullable))
+    - `away_rotationNumber` (INTEGER (nullable))
+    - `home_rotationNumber` (INTEGER (nullable))
+    - `awayTeamName` (STRING (nullable))
+    - `homeTeamName` (STRING (nullable))
+    - `marketSourceId` (INTEGER (nullable))
+    - `book` (STRING (nullable))
+    - `betType` (INTEGER (nullable))
+    - `side` (STRING (nullable))
+    - `market` (STRING (nullable))
+    - `bet` (STRING (nullable))
+    - `points` (FLOAT (nullable))
+    - `price` (INTEGER (nullable))
+    - `decimal` (FLOAT (nullable))
+    - `modifiedOn` (TIMESTAMP (nullable))
+    - `sequenceNumber` (INTEGER (nullable))
+    - `statusId` (INTEGER (nullable))
+    - `leagueId` (INTEGER (nullable))
+    - `periodTypeId` (INTEGER (nullable))
+    - `periodTypeName` (STRING (nullable))
+    - `createdOn` (STRING (nullable))
+    - `sourcePrice` (FLOAT (nullable))
+- **`second_half`**
+  - Rows: 81,181
+  - Size: 16.19 MB
+  - Columns (23):
+    - `eventId` (INTEGER (nullable))
+    - `eventStart` (TIMESTAMP (nullable))
+    - `away_rotationNumber` (INTEGER (nullable))
+    - `home_rotationNumber` (INTEGER (nullable))
+    - `awayTeamName` (STRING (nullable))
+    - `homeTeamName` (STRING (nullable))
+    - `marketSourceId` (INTEGER (nullable))
+    - `book` (STRING (nullable))
+    - `betType` (INTEGER (nullable))
+    - `side` (STRING (nullable))
+    - `market` (STRING (nullable))
+    - `bet` (STRING (nullable))
+    - `points` (FLOAT (nullable))
+    - `price` (INTEGER (nullable))
+    - `decimal` (FLOAT (nullable))
+    - `modifiedOn` (TIMESTAMP (nullable))
+    - `sequenceNumber` (INTEGER (nullable))
+    - `statusId` (INTEGER (nullable))
+    - `leagueId` (INTEGER (nullable))
+    - `periodTypeId` (INTEGER (nullable))
+    - `periodTypeName` (STRING (nullable))
+    - `createdOn` (STRING (nullable))
+    - `sourcePrice` (FLOAT (nullable))
+
+---
+

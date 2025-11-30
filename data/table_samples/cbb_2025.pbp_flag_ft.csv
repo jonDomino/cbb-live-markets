@@ -1,0 +1,11 @@
+sequence_number,game_id,game_date,game_date_time,away_team_name,home_team_name,period_number,team_id,team_name,type_text,shooting_play,scoring_play,start_period_seconds_remaining,away_score,home_score,points,first_ft,final_ft,ft_group_id
+101918901,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,107,Holy Cross,Lost Ball Turnover,False,False,490,23,19,0,False,False,
+101918902,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,Steal,False,False,490,23,19,0,False,False,
+101919401,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,DunkShot,True,False,485,23,19,0,False,False,
+101919402,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,107,Holy Cross,Block Shot,False,False,485,23,19,0,False,False,
+101919601,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,Offensive Rebound,False,False,483,23,19,0,False,False,
+101919602,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,107,Holy Cross,PersonalFoul,False,False,483,23,19,0,False,False,
+101919603,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,MadeFreeThrow,True,False,483,23,19,0,True,False,3
+101919605,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,MadeFreeThrow,True,True,483,23,20,1,False,True,3
+101926601,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,107,Holy Cross,JumpShot,True,False,453,23,20,0,False,False,
+101926602,401592103,2023-12-02,2023-12-02 13:00:00+00:00,Holy Cross,Central Connecticut,1,2115,Central Connecticut,Block Shot,False,False,453,23,20,0,False,False,

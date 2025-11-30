@@ -1,0 +1,11 @@
+game_id,sequence_number,type_id,type_text,text,away_score,home_score,period_number,clock_value,scoring_play,shooting_play,score_value,valid,priority,modified,team_id,team_name,team_abbrev,away_team_id,away_team_name,home_team_id,home_team_name,collected_on,wallclock
+401827234,114247696,402,End Game,End of Game,60,83,2,0,False,False,0,True,False,2025-11-13T03:02Z,None,None,None,135,Minnesota,142,Missouri,2025-11-13T03:09:13.506942+00:00,2025-11-13T03:02:33Z
+401827213,114248298,402,End Game,End of Game,69,80,2,0,False,False,0,True,False,2025-11-13T03:12Z,None,None,None,2636,UTSA,326,Texas State,2025-11-13T03:28:51.701734+00:00,2025-11-13T03:06:51Z
+401812601,114167075,402,End Game,End of Game,77,60,2,0,False,False,0,True,False,2025-11-12T02:06Z,None,None,None,111,Northeastern,108,Harvard,2025-11-12T02:17:47.032004+00:00,2025-11-12T02:06:16Z
+401824811,114247161,402,End Game,End of Game,45,78,2,0,False,False,0,True,False,2025-11-13T02:57Z,None,None,None,2473,Oakland,248,Houston,2025-11-13T03:17:24.431839+00:00,2025-11-13T02:56:43Z
+401828906,114334094,402,End Game,End of Game,61,59,2,0,False,False,0,True,False,2025-11-15T02:27Z,None,None,None,2565,SIU Edwardsville,2181,Drake,2025-11-15T02:48:19.794905+00:00,2025-11-15T02:25:42Z
+401823427,114180658,402,End Game,End of Game,66,53,2,0,False,False,0,True,False,2025-11-12T03:11Z,None,None,None,2084,Buffalo,305,DePaul,2025-11-12T03:17:11.762588+00:00,2025-11-12T03:05:32Z
+401828308,114330199,402,End Game,End of Game,67,74,2,0,False,False,0,True,False,2025-11-15T02:06Z,None,None,None,324,Coastal Carolina,55,Jacksonville State,2025-11-15T02:17:30.842062+00:00,2025-11-15T02:06:35Z
+401824358,114365846,402,End Game,End of Game,91,79,2,0,False,False,0,True,False,2025-11-15T20:01Z,None,None,None,2771,Merrimack,104,Boston University,2025-11-15T20:06:36.651487+00:00,2025-11-15T19:57:18Z
+401825205,114450503,402,End Game,End of Game,65,76,2,0,False,False,0,True,False,2025-11-16T20:00Z,None,None,None,56,Stetson,2717,Western Carolina,2025-11-16T20:35:01.802391+00:00,2025-11-16T20:00:01Z
+401820616,114450040,402,End Game,End of Game,50,68,2,0,False,False,0,True,False,2025-11-16T19:54Z,None,None,None,2803,Bryant,2674,Valparaiso,2025-11-16T20:58:54.166773+00:00,2025-11-16T19:53:24Z
