@@ -15,6 +15,9 @@ from core.bigquery_client import get_client
 from core.market_queries import build_complete_market_query
 from config.books import get_live_book, get_pregame_book
 from dashboard import plotting
+from core.data_cache import load_cache, save_cache, get_cache_info, should_auto_refresh, clear_cache
+from datetime import datetime
+import pytz
 
 # Page config
 st.set_page_config(page_title="CBB Total Line Progression", layout="wide")
@@ -25,16 +28,43 @@ def init_bigquery_client():
     """Initialize and cache BigQuery client."""
     return get_client()
 
-@st.cache_data(ttl=3600)  # Cache for 1 hour
-def load_all_games_data():
-    """Load all qualifying games data from BigQuery."""
-    client = init_bigquery_client()
+def load_all_games_data(force_refresh=False):
+    """
+    Load all qualifying games data from BigQuery or cache.
     
+    Parameters:
+    - force_refresh: If True, force refresh from BigQuery. Otherwise use cache if available.
+    
+    Returns:
+    - DataFrame with game data
+    """
+    # Check if we should auto-refresh (once per day at 2am PST)
+    auto_refresh_needed = should_auto_refresh()
+    
+    # Try to load from cache first (unless forced refresh or auto-refresh needed)
+    if not force_refresh and not auto_refresh_needed:
+        cached_df = load_cache()
+        if cached_df is not None and len(cached_df) > 0:
+            cache_info = get_cache_info()
+            if cache_info:
+                last_refresh = cache_info['last_refresh']
+                st.info(f"📦 Using cached data (last refreshed: {last_refresh.strftime('%Y-%m-%d %I:%M %p PST')})")
+                return cached_df
+    
+    # Load from BigQuery
+    client = init_bigquery_client()
     query = build_complete_market_query()
     
-    st.info("Loading data from BigQuery...")
+    st.info("🔄 Loading fresh data from BigQuery...")
     df = client.query(query).to_dataframe()
-    st.success(f"Loaded {len(df):,} records from {df['eventId'].nunique()} games")
+    
+    # Save to cache
+    save_cache(df)
+    
+    cache_info = get_cache_info()
+    if cache_info:
+        last_refresh = cache_info['last_refresh']
+        st.success(f"✅ Loaded {len(df):,} records from {df['eventId'].nunique()} games. Data cached until next refresh at 2am PST.")
     
     return df
 
@@ -49,8 +79,22 @@ def get_unique_games_with_updates(df):
 st.title("🏀 CBB Total Line Progression Dashboard")
 st.markdown(f"**{get_live_book()} Live Totals vs {get_pregame_book()} Closing Pregame Totals**")
 
-# Load data
-df = load_all_games_data()
+# Refresh button and cache status
+col_refresh, col_status = st.columns([1, 3])
+with col_refresh:
+    refresh_button = st.button("🔄 Refresh from BigQuery", type="primary", use_container_width=True)
+    
+with col_status:
+    cache_info = get_cache_info()
+    if cache_info:
+        last_refresh = cache_info['last_refresh']
+        st.caption(f"📦 Cache: {cache_info['row_count']:,} records | Last refresh: {last_refresh.strftime('%Y-%m-%d %I:%M %p PST')}")
+    else:
+        st.caption("📦 No cache available - will load from BigQuery")
+
+# Load data (use cache by default, refresh if button clicked or auto-refresh needed)
+# Auto-refresh is handled inside load_all_games_data()
+df = load_all_games_data(force_refresh=refresh_button)
 
 if len(df) == 0:
     st.error("No data found. Please check your query.")
@@ -228,4 +272,9 @@ for idx, event_id in enumerate(event_ids_to_display):
 
 # Footer
 st.markdown("---")
-st.caption(f"Showing {len(event_ids_to_display)} of {num_filtered_games} filtered games. Data cached for 1 hour.")
+cache_info_footer = get_cache_info()
+if cache_info_footer:
+    last_refresh = cache_info_footer['last_refresh']
+    st.caption(f"Showing {len(event_ids_to_display)} of {num_filtered_games} filtered games. Data from cache (refreshed {last_refresh.strftime('%Y-%m-%d %I:%M %p PST')}). Auto-refreshes daily at 2am PST.")
+else:
+    st.caption(f"Showing {len(event_ids_to_display)} of {num_filtered_games} filtered games.")

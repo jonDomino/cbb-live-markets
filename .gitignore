@@ -3,6 +3,9 @@ meatloaf.json
 *.json
 !requirements.txt
 
+# Data cache - don't commit cached data
+data/cache/
+
 # Python
 __pycache__/
 *.py[cod]
